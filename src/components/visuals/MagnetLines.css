@@ -1,0 +1,19 @@
+.magnetLines-container {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  will-change: transform;
+  transition: opacity .3s ease;
+}
+
+.magnetLines-container span {
+  display: block;
+  transform-origin: center;
+  will-change: transform;
+  transform: rotate(var(--rotate));
+  border-radius: 2px;
+}
+
+.magnetLines-container.idle {
+  opacity: 0.35;
+}

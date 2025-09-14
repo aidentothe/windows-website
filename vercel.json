@@ -1,0 +1,8 @@
+{
+  "build": {
+    "env": {
+      "VITE_SITE_URL": "https://aidentothe.com"
+    }
+  }
+}
+

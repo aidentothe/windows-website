@@ -1,0 +1,33 @@
+{
+  "name": "win98-hello-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --open",
+    "scan": "vite & npx react-scan@latest http://localhost:5173",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "@react-three/postprocessing": "^2.19.1",
+    "gsap": "^3.13.0",
+    "ogl": "^1.0.11",
+    "postprocessing": "^6.37.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "three": "^0.179.0",
+    "vanta": "^0.5.24"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/react": "^18.2.79",
+    "@types/react-dom": "^18.2.25",
+    "@vitejs/plugin-react": "^4.3.1",
+    "react-scan": "^0.4.3",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1"
+  }
+}

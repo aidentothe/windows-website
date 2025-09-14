@@ -1,0 +1,9 @@
+{
+  "projects": [
+    {
+      "id": "1",
+      "name": "Sample Project",
+      "files": ["hello.txt", "index.js", "styles.css", "data.json", "snippet.html"]
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+/* Global page framing for the 98.css demo */
+@layer base {
+  :root {
+    color-scheme: light only;
+    /* Spacing system */
+    --mb: 8px;                  /* margin base */
+    --edge: calc(var(--mb) * 4);/* requested edge = 4mb */
+    --dock-h: 64px;             /* set at runtime on mobile */
+  }
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; }
+  body { margin: 0; }
+}
+
+/* Disable vertical scroll when mobile layout is active */
+body.no-vert-scroll { overflow: hidden; overscroll-behavior: contain; }
+
+@layer layout {
+  body {
+    /* Subtle Win98-ish teal backdrop */
+    background: linear-gradient(180deg, #0aa 0%, #088 100%);
+  }
+  /* Vanta background container */
+  #vanta-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;  /* fallback for older desktop browsers */
+    height: 100dvh; /* dynamic viewport height for mobile UI chrome */
+    z-index: 0;
+    contain: size layout paint;
+    will-change: transform;
+  }
+  /* Dither background container */
+  #dither-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 0;
+    contain: size layout paint;
+    will-change: transform;
+  }
+  /* Removed background blur overlay */
+  /* Lightweight ornaments layer for non-Vanta backgrounds */
+  #ornaments {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none; /* do not block UI */
+  }
+  .app {
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--mb);
+    padding: var(--edge);
+    position: relative;
+    z-index: 2; /* above blur overlay */
+  }
+  /* Mobile simplified layout: ensure content not obscured by dock */
+  .mobile-root {
+    height: 100dvh;
+    padding-bottom: 0;
+  }
+  .mobile-about { margin: var(--mb); }
+  /* Scaling containers for mobile to keep edges fixed */
+  .mobile-scale-outer {
+    /* Fill the available space; inner is scaled to fit */
+    height: calc(100dvh - var(--dock-h, 64px) - var(--edge));
+    display: grid;
+    align-items: start;
+    justify-items: center;
+    overflow: hidden; /* prevent page scroll */
+  }
+  .mobile-scale-inner {
+    width: 100%;
+    max-width: 720px; /* matches desktop window width */
+    will-change: transform;
+  }
+  .desktop {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    /* Keep windows clear of edges a bit */
+    padding: 0;
+  }
+  .draggable-window { /* slight shadow to separate from backdrop */
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+    /* Make windows resizable */
+    resize: both;
+    /* Use flex layout so the body can scroll independently */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* prevent double scrollbars */
+    min-width: 280px;
+    min-height: 160px;
+    max-height: calc(100% - 8px); /* keep within desktop */
+    margin: 0; /* prevent extra outer gap from 98.css default */
+  }
+  .draggable-window .window-body {
+    flex: 1 1 auto;
+    min-height: 0; /* allow inner scrolling */
+    overflow: auto; /* show scrollbar when content exceeds */
+  }
+  .title-bar.inactive .title-bar-text {
+    opacity: 0.75;
+  }
+
+  /* Reset any experimental scaling on Close buttons */
+  .title-bar-controls .close { transform: none; }
+
+  /* Dock (taskbar) */
+  .dock-shell.window {
+    padding: 0; /* override default window padding */
+    background: #c0c0c0; /* Win98 face */
+    /* Strong separation from busy backgrounds */
+    box-shadow:
+      0 -10px 24px rgba(0,0,0,.25), /* soft shadow above */
+      0 -1px 0 rgba(0,0,0,.35) inset, /* top inner separator */
+      inset 1px 1px 0 #fff,
+      inset -1px -1px 0 #808080;
+    position: fixed;
+    left: calc(var(--edge) + env(safe-area-inset-left));
+    right: calc(var(--edge) + env(safe-area-inset-right));
+    bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+    z-index: 9998;
+  }
+  .dock98 {
+    display: flex;
+    align-items: center;
+    gap: var(--mb);
+    padding: 6px 8px;
+    position: relative; /* anchor for start menu */
+    background: linear-gradient(#d6d6d6, #c0c0c0);
+    border-top: 1px solid #fff; /* raise the top edge */
+    border-left: 1px solid #fff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    z-index: 2;
+    color: #000;
+  }
+  .dock-left, .dock-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dock-left { min-width: 84px; }
+  .dock-right { margin-left: auto; }
+  .dock-tasks {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .task-btn {
+    min-width: 120px;
+    white-space: nowrap;
+    /* ensure readability on busy backgrounds */
+    background-color: #e6e6e6;
+    border-color: #404040 #fff #fff #404040; /* subtle 3D */
+  }
+  .clock98 {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Start menu */
+  .start98 { position: relative; }
+  .start-btn { min-width: 84px; }
+  .start-menu-panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 4px);
+    min-width: 220px;
+    z-index: 9999;
+  }
+  .start-menu-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    font: inherit;
+    cursor: default;
+  }
+  .start-menu-item:hover {
+    background: #000080; /* Win98 highlight */
+    color: #fff;
+  }
+  .start-menu-list hr { margin: 4px 2px; opacity: .4; }
+
+  /* System tray */
+  .tray98 { display: inline-flex; align-items: center; gap: 6px; }
+  .tray-icon {
+    width: 24px; height: 24px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: none; padding: 0;
+    cursor: default;
+  }
+  .tray-icon:active { transform: translateY(1px); }
+  .tray-sep { opacity: .3; }
+  .tray-cpu { opacity: .75; }
+}
+
+@layer components {
+  /* Clean bio card */
+  .about-clean {
+    width: 100%;
+    max-width: min(720px, calc(100vw - 32px)); /* Responsive max-width with padding consideration */
+    margin: 4px auto 8px;
+    padding: 16px 18px;
+    background: #ffffff;
+    color: #000;
+    border: 1px solid #9c9c9c;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .about-clean h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+  }
+  .about-clean h2 {
+    margin: 14px 0 6px;
+    font-size: 16px;
+  }
+  .about-clean .subtitle { color: #444; margin: 0 0 12px; }
+  .about-clean p { margin: 8px 0; }
+  .about-clean ul { margin: 6px 0 0 20px; }
+
+  .about-clean .photo-links a {
+    color: #0645AD;
+    text-decoration: none;
+    padding: 0 2px;
+  }
+  .about-clean .photo-links a:hover { text-decoration: underline; }
+
+  .photo9 {
+    margin-top: 10px;
+    border: 1px solid #9c9c9c;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+    background: #f8f8f8;
+  }
+  .photo9-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px;
+    background: linear-gradient(#0a3da3, #124fce);
+    color: #fff; font-weight: 700;
+  }
+  .photo9-bar .spacer { flex: 1; }
+  .photo9-btn {
+    min-width: 0; padding: 2px 6px; line-height: 1;
+    background: #c0c0c0; color: #000; border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+    cursor: default;
+  }
+  .photo9-btn:active { box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 #808080; }
+  .photo9-body { padding: 8px; display: grid; gap: 6px; justify-items: center; }
+  .photo9-canvas {
+    width: min(560px, calc(100vw - 64px)); /* More responsive width */
+    height: min(360px, 60vh); /* Slightly larger height on mobile */
+    background: #fff;
+    border: 1px inset #000;
+    overflow: hidden;
+    position: relative;
+    display: grid; place-items: center;
+  }
+  /* Image wrapper allows pan + zoom */
+  .photo9-imgwrap {
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    transform-origin: center center;
+    cursor: default;
+  }
+  .photo9-imgwrap.zoomed { cursor: grab; }
+  .photo9-imgwrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .photo9-body .caption { margin: 0; color: #333; font-size: 13px; text-align: center; }
+  .photo9-ctrls { display: flex; gap: 6px; padding: 6px 8px; justify-content: center; }
+
+  /* Gallery */
+  .gallery98 { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* More flexible grid */
+    gap: 8px; 
+  }
+  .gallery98-item { position: relative; border: 1px inset #000; background: #e6e6e6; overflow: hidden; aspect-ratio: 1 / 2; cursor: default; }
+  .gallery98-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* download button removed */
+  @media (max-width: 960px) { 
+    .gallery98 { 
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Adjust for medium screens */
+    } 
+  }
+  /* On small screens, switch to horizontal scroll strip */
+  @media (max-width: 640px) {
+    .gallery98 {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+    }
+    .gallery98-item {
+      flex: 0 0 70%;
+      aspect-ratio: 3 / 4; /* portrait-like cards */
+      scroll-snap-align: start;
+    }
+  }
+
+  /* (Removed hero strip; single-image links now open modal) */
+  /* Tabs tweaks for mini browser */
+  .tabs98 menu li { display: inline-flex; align-items: center; gap: 6px; }
+  .tabs98 .tab-close {
+    width: 12px; height: 12px; min-width: 0; padding: 0; line-height: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    font-size: 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: default;
+    color: #000;
+  }
+  .tabs98 .tab-close:focus { outline: 1px dotted #000; outline-offset: -2px; }
+  .tabs98 .tab-close:hover {
+    background: #c0c0c0;
+    border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  }
+
+  /* Faux terminal window content */
+  .terminal98 {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  .terminal98 .term-scroll {
+    height: 260px;
+    overflow: auto;
+    border: none; /* remove windowed outline */
+    background: #111;
+    color: #e6ffe6;
+    padding: 8px;
+  }
+  .terminal98 .term-line { white-space: pre-wrap; line-height: 1.35; }
+  .terminal98 .term-live { display: flex; align-items: baseline; gap: 8px; }
+  .terminal98 .term-prompt { color: #9cff9c; font-weight: 600; }
+  .terminal98 .term-input {
+    flex: 1;
+    min-width: 4ch;
+    background: transparent !important;
+    color: #e6ffe6 !important;
+    border: none !important;
+    outline: none !important;
+    padding: 0; margin: 0;
+    font: inherit;
+    caret-color: #9cff9c;
+  }
+  .terminal98 .term-pre {
+    margin: 0;
+    white-space: pre;
+    background: transparent;   /* override 98.css pre background */
+    border: none;               /* remove inset border from 98.css */
+    padding: 0;                 /* keep tight like a terminal */
+    color: inherit;
+    font-family: inherit;
+  }
+
+  /* Simple syntax highlighting tokens */
+  .terminal98 .tok-cmd { color: #63ffa8; }
+  .terminal98 .tok-flag { color: #7fd3ff; }
+  .terminal98 .tok-str { color: #ffd479; }
+  .terminal98 .tok-num { color: #ff9cd6; }
+  .terminal98 .tok-kw { color: #9ad4ff; font-weight: 600; }
+  .terminal98 .tok-comm { color: #7ca07c; }
+  .terminal98 .tok-key { color: #9ad4ff; }
+  .terminal98 .tok-path { color: #a0c5ff; }
+  .terminal98 .tok-user { color: #63ffa8; }
+  .terminal98 .tok-host { color: #ffd479; }
+}
+
+/* Unlayered overrides — must beat 98.css defaults */
+/* Make the mini-browser tab close control a small square */
+.tabs98 .tab-close {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  line-height: 10px;
+  text-align: center;
+  font-size: 9px;
+  margin-left: 6px;
+  color: #000;
+  background: #c0c0c0;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+  user-select: none;
+}
+.tabs98 .tab-close:active {
+  box-shadow: inset -1px -1px 0 #fff, inset 1px 1px 0 #808080;
+}
+
+/* Visual separator between tab title and the close square */
+.tabs98 .tab-title { position: relative; padding-right: 6px; margin-right: 4px; }
+.tabs98 .tab-title::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 3px;
+  height: 12px;
+  width: 0;
+  border-right: 1px solid #fff;
+  box-shadow: -1px 0 0 #808080;
+}
+
+/* Responsive overrides - must be outside layers to beat framework defaults */
+.about-clean {
+  width: 100% !important;
+  max-width: min(720px, calc(100vw - 32px)) !important;
+}
+
+.photo9-canvas {
+  width: min(560px, calc(100vw - 64px)) !important;
+  height: min(360px, 60vh) !important;
+}
+
+.gallery98 {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+}
+
+@media (max-width: 960px) {
+  .gallery98 {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)) !important;
+  }
+}

@@ -1,0 +1,100 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e5]:
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - generic [ref=e9]: Background Editor
+      - generic [ref=e10]:
+        - button "Minimize" [ref=e11]
+        - button "Maximize" [ref=e12]
+        - button "Close" [ref=e13]
+    - generic [ref=e14]:
+      - generic [ref=e18]:
+        - button "Revert" [disabled] [ref=e19]
+        - button "Apply" [disabled] [ref=e20]
+      - generic [ref=e21]:
+        - checkbox "Enable background" [checked]
+        - generic [ref=e22]: Enable background
+      - generic [ref=e23]:
+        - generic [ref=e24]: Provider
+        - combobox "Provider" [ref=e25]:
+          - option "none"
+          - option "vanta" [selected]
+          - option "dither"
+          - option "faulty"
+          - option "liquid"
+      - generic [ref=e26]:
+        - generic [ref=e27]: Effect
+        - combobox "Effect" [ref=e28]:
+          - option "waves" [selected]
+          - option "birds"
+          - option "cells"
+          - option "fog"
+          - option "globe"
+          - option "halo"
+          - option "net"
+          - option "rings"
+          - option "topology"
+          - option "trunk"
+          - option "clouds"
+          - option "clouds2"
+      - generic [ref=e29]:
+        - generic [ref=e30]: Pixelated
+        - checkbox "Pixelated" [checked]
+      - generic [ref=e31]:
+        - generic [ref=e32]: Color
+        - textbox "Color" [ref=e33]: "#004466"
+      - generic [ref=e34]:
+        - generic [ref=e35]: Background
+        - textbox "Background" [ref=e36]: "#000000"
+      - generic [ref=e37]:
+        - generic [ref=e38]: Wave Height
+        - slider "Wave Height" [ref=e39]: "18"
+      - generic [ref=e40]:
+        - generic [ref=e41]: Wave Speed
+        - slider "Wave Speed" [ref=e42]: "1.1"
+      - generic [ref=e43]:
+        - generic [ref=e44]: Shininess
+        - slider "Shininess" [ref=e45]: "45"
+      - generic [ref=e46]:
+        - generic [ref=e47]: Zoom
+        - slider "Zoom" [ref=e48]: "0.75"
+      - group "Background Options (JSON)" [ref=e49]:
+        - generic [ref=e50]: Background Options (JSON)
+        - generic [ref=e51]:
+          - textbox [ref=e52]: "{ \"color\": 17510, \"shininess\": 45, \"waveHeight\": 18, \"waveSpeed\": 1.1, \"zoom\": 0.75 }"
+          - generic [ref=e53]:
+            - button "Reset" [ref=e54]
+            - button "Apply to draft" [ref=e55]
+      - group "Presets" [ref=e56]:
+        - generic [ref=e57]: Presets
+        - generic [ref=e58]:
+          - generic [ref=e59]: Load Preset
+          - combobox "Load Preset" [ref=e60]:
+            - option "Select…" [disabled] [selected]
+            - option "none"
+            - option "basic.solidTeal"
+            - option "basic.solidDark"
+            - option "basic.gradientWin98Teal"
+            - option "basic.gradientSunset"
+            - option "basic.gradientOcean"
+            - option "cool.reactbitsDither"
+            - option "basic.plainGradient"
+            - option "basic.wavesTeal"
+            - option "basic.oceanWaves"
+            - option "basic.matrixNet"
+            - option "cool.faultyTerminal"
+            - option "cool.liquidChromeDark"
+            - option "cool.liquidChromeTeal"
+    - contentinfo [ref=e61]:
+      - paragraph [ref=e62]: "Previewing: vanta • waves"
+  - toolbar "Taskbar" [ref=e64]:
+    - button "Start" [ref=e67]
+    - button "System Settings" [pressed] [ref=e69]
+    - group "System tray" [ref=e71]:
+      - button "📶" [ref=e72]
+      - generic [ref=e73]: │
+      - generic "Thursday, September 11, 2025 at 7:34:10 PM Eastern Daylight Time" [ref=e74]: 07:34:10 PM EDT
+      - generic "CPU usage" [ref=e75]: CPU 34%
+```
